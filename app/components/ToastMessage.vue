@@ -13,10 +13,10 @@ defineProps<{
 <style scoped>
 .toast {
   position: fixed;
+  top: 50%;
   left: 50%;
-  bottom: 1.5rem;
   z-index: 50;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   width: min(420px, calc(100% - 2rem));
   padding: 0.95rem 1.15rem;
   border: 1px solid rgba(196, 165, 116, 0.35);
@@ -32,11 +32,11 @@ defineProps<{
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 10px);
+    transform: translate(-50%, calc(-50% + 10px));
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, -50%);
   }
 }
 </style>
