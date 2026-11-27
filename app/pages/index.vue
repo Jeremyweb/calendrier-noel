@@ -8,7 +8,6 @@ const {
   isUnlocked,
   tryOpen,
   closeModal,
-  resetAll,
 } = useAdventCalendar();
 
 await refresh();
@@ -31,13 +30,8 @@ await refresh();
             fois.
           </p>
         </div>
-        <div class="header__actions">
-          <p v-if="demoMode" class="header__demo">
-            Mode démo — toutes les cases ouvertes
-          </p>
-          <button class="header__reset" type="button" @click="resetAll">
-            Reset cases
-          </button>
+        <div v-if="demoMode" class="header__actions">
+          <p class="header__demo">Mode démo — toutes les cases ouvertes</p>
         </div>
       </header>
 
@@ -127,22 +121,6 @@ await refresh();
   color: var(--gold-bright);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
-}
-
-.header__reset {
-  margin: 0;
-  padding: 0.35rem 0.7rem;
-  border: 1px dashed rgba(196, 165, 116, 0.55);
-  background: transparent;
-  color: var(--ivory-dim);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-}
-
-.header__reset:hover {
-  color: var(--gold-bright);
-  border-color: rgba(196, 165, 116, 0.85);
 }
 
 .stage {
